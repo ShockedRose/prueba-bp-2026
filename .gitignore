@@ -1,0 +1,14 @@
+node_modules/
+dist/
+target/
+build/
+.gradle/
+.angular/
+.idea/
+.vscode/
+*.log
+backend/target/
+backend/build/
+backend/.gradle/
+frontend/dist/
+frontend/node_modules/

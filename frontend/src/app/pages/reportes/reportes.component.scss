@@ -1,0 +1,54 @@
+@use "../../../styles/crud-mixins" as crud;
+
+.reportes {
+  @include crud.page-block;
+
+  &__toolbar {
+    @include crud.page-toolbar;
+  }
+
+  &__title {
+    margin: 0;
+  }
+
+  &__form {
+    @include crud.page-form-grid;
+  }
+
+  &__form-submit {
+    align-self: end;
+  }
+
+  &__field {
+    @include crud.field;
+    @include crud.field-inputs;
+  }
+
+  &__btn {
+    @include crud.button-primary;
+
+    &--secondary {
+      @include crud.button-secondary;
+    }
+  }
+
+  &__alert {
+    @include crud.page-alert;
+  }
+
+  &__result {
+    margin-top: 1rem;
+  }
+
+  &__result-title {
+    margin: 0 0 0.5rem;
+  }
+
+  &__result-summary {
+    margin: 0 0 1rem;
+  }
+
+  &__table {
+    @include crud.page-table;
+  }
+}

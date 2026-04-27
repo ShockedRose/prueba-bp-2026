@@ -1,0 +1,68 @@
+@use "../styles/variables" as *;
+
+.app-layout {
+  &__header {
+    height: $header-height;
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    padding: 0 1.5rem;
+    background-color: white;
+    color: black;
+    border-bottom: 1px solid $color-border;
+  }
+
+  &__logo {
+    font-weight: 600;
+    font-size: 1.5rem;
+    letter-spacing: 0.08em;
+    color: blue;
+  }
+
+  &__body {
+    display: grid;
+    grid-template-columns: $nav-width 1fr;
+    min-height: calc(100vh - #{$header-height});
+  }
+
+  &__nav {
+    background: $color-surface;
+    border-right: 1px solid $color-border;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  &__link {
+    color: $color-text-muted;
+    padding: 0.75rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 500;
+
+    &--active,
+    &:hover {
+      background: $color-nav-active-bg;
+      font-weight: 600;
+    }
+  }
+
+  &__main {
+    padding: 1.5rem;
+    overflow: auto;
+  }
+}
+
+@media (max-width: 760px) {
+  .app-layout {
+    &__body {
+      grid-template-columns: 1fr;
+    }
+
+    &__nav {
+      flex-direction: row;
+      overflow: auto;
+    }
+  }
+}

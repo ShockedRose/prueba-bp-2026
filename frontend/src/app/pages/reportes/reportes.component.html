@@ -1,0 +1,82 @@
+<section class="reportes">
+  <div class="reportes__toolbar">
+    <h1 class="reportes__title">Reportes</h1>
+  </div>
+
+  <form [formGroup]="form" (ngSubmit)="generate()" class="reportes__form">
+    <label class="reportes__field"
+      >Cliente<select formControlName="clienteId">
+        <option [ngValue]="''">Seleccione</option>
+        @for (c of clientes; track c.clienteId) {
+          <option [ngValue]="c.clienteId">{{ c.nombre }}</option>
+        }
+      </select>
+    </label>
+    <label class="reportes__field"
+      >Fecha inicio<input type="date" formControlName="fechaInicio" />
+    </label>
+    <label class="reportes__field"
+      >Fecha fin<input type="date" formControlName="fechaFin" />
+    </label>
+    <button
+      class="reportes__btn reportes__form-submit"
+      type="submit"
+      [disabled]="form.invalid"
+    >
+      Generar
+    </button>
+  </form>
+
+  <button
+    type="button"
+    class="reportes__btn reportes__btn--secondary"
+    [disabled]="!report?.pdfBase64"
+    (click)="download()"
+  >
+    Descargar PDF
+  </button>
+
+  @if (message) {
+    <p class="reportes__alert">{{ message }}</p>
+  }
+  @if (report; as currentReport) {
+    <div class="reportes__result">
+      <h2 class="reportes__result-title">{{ currentReport.cliente }}</h2>
+      <p class="reportes__result-summary">
+        Creditos: {{ currentReport.totalCreditos | currency }} | Debitos:
+        {{ currentReport.totalDebitos | currency }}
+      </p>
+      <table class="reportes__table">
+        <thead>
+          <tr>
+            <th class="reportes__th">Fecha</th>
+            <th class="reportes__th">Cliente</th>
+            <th class="reportes__th">Cuenta</th>
+            <th class="reportes__th">Tipo</th>
+            <th class="reportes__th">Saldo inicial</th>
+            <th class="reportes__th">Movimiento</th>
+            <th class="reportes__th">Saldo disponible</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (
+            row of currentReport.movimientos;
+            track row.fecha + row.numeroCuenta + row.movimiento
+          ) {
+            <tr class="reportes__row">
+              <td class="reportes__td">
+                {{ row.fecha | date: "shortDate" }}
+              </td>
+              <td class="reportes__td">{{ row.cliente }}</td>
+              <td class="reportes__td">{{ row.numeroCuenta }}</td>
+              <td class="reportes__td">{{ row.tipo }}</td>
+              <td class="reportes__td">{{ row.saldoInicial | currency }}</td>
+              <td class="reportes__td">{{ row.movimiento | currency }}</td>
+              <td class="reportes__td">{{ row.saldoDisponible | currency }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</section>

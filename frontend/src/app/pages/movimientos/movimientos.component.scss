@@ -1,0 +1,86 @@
+@use "../../../styles/crud-mixins" as crud;
+
+.movimientos {
+  @include crud.page-block;
+
+  &__toolbar {
+    @include crud.page-toolbar;
+  }
+
+  &__title {
+    margin: 0;
+  }
+
+  &__search {
+    min-width: 12rem;
+    height: 36px;
+    border-radius: 6px;
+  }
+
+  &__toolbar-actions {
+    @include crud.toolbar-actions;
+  }
+
+  &__form {
+    @include crud.page-form-grid;
+  }
+
+  &__field {
+    @include crud.field;
+    @include crud.field-inputs;
+  }
+
+  &__error {
+    @include crud.error-text;
+  }
+
+  &__actions {
+    @include crud.page-actions;
+    align-items: flex-end;
+    justify-content: flex-end;
+  }
+
+  &__btn {
+    @include crud.button-primary;
+
+    &--secondary {
+      @include crud.button-secondary;
+    }
+
+    &--danger {
+      @include crud.button-danger;
+    }
+    &-new {
+      width: 100%;
+      max-width: 12rem;
+    }
+  }
+
+  &__alert {
+    @include crud.page-alert;
+  }
+
+  &__dialog-backdrop {
+    @include crud.dialog-backdrop;
+  }
+
+  &__dialog {
+    @include crud.dialog-panel;
+  }
+
+  &__dialog-header {
+    @include crud.dialog-header;
+  }
+
+  &__dialog-close {
+    @include crud.dialog-close;
+  }
+
+  &__table {
+    @include crud.page-table;
+  }
+
+  &__row-actions {
+    @include crud.page-actions;
+  }
+}

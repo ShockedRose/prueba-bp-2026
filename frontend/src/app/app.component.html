@@ -1,0 +1,40 @@
+<div class="app-layout">
+  <header class="app-layout__header">
+    <div class="app-layout__logo">BANCO</div>
+  </header>
+  <div class="app-layout__body">
+    <aside class="app-layout__nav">
+      <a
+        class="app-layout__link"
+        routerLink="/clientes"
+        routerLinkActive="app-layout__link--active"
+        ariaCurrentWhenActive="page"
+        >Clientes</a
+      >
+      <a
+        class="app-layout__link"
+        routerLink="/cuentas"
+        routerLinkActive="app-layout__link--active"
+        ariaCurrentWhenActive="page"
+        >Cuentas</a
+      >
+      <a
+        class="app-layout__link"
+        routerLink="/movimientos"
+        routerLinkActive="app-layout__link--active"
+        ariaCurrentWhenActive="page"
+        >Movimientos</a
+      >
+      <a
+        class="app-layout__link"
+        routerLink="/reportes"
+        routerLinkActive="app-layout__link--active"
+        ariaCurrentWhenActive="page"
+        >Reportes</a
+      >
+    </aside>
+    <main class="app-layout__main">
+      <router-outlet />
+    </main>
+  </div>
+</div>

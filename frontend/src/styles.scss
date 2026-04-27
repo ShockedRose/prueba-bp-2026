@@ -1,0 +1,18 @@
+@use "styles/variables" as *;
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: $font-sans;
+  background: $color-page-bg;
+  color: $color-text;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}

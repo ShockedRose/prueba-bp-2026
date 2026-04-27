@@ -1,0 +1,153 @@
+@use "variables" as *;
+
+@mixin page-block {
+  background: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: 12px;
+  padding: 1rem;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.06);
+}
+
+@mixin page-toolbar {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+@mixin page-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+@mixin page-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: $color-surface;
+
+  th,
+  td {
+    padding: 0.75rem;
+    border-bottom: 1px solid $color-border;
+    text-align: left;
+  }
+}
+
+@mixin page-actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+@mixin toolbar-actions {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+  padding-right: 2rem;
+}
+
+@mixin page-alert {
+  margin: 0.75rem 0;
+  padding: 0.75rem;
+  border-radius: 8px;
+  background: $color-alert-bg;
+  color: $color-alert-text;
+}
+
+@mixin field {
+  display: grid;
+  gap: 0.25rem;
+  font-weight: 600;
+}
+
+@mixin field-inputs {
+  input,
+  select {
+    width: 100%;
+    padding: 0.55rem;
+    border: 1px solid $color-border-input;
+    border-radius: 6px;
+    font: inherit;
+  }
+}
+
+@mixin dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgba(16, 24, 40, 0.45);
+}
+
+@mixin dialog-panel {
+  width: min(720px, 100%);
+  max-height: calc(100vh - 2rem);
+  overflow: auto;
+  padding: 1rem;
+  border-radius: 12px;
+  background: $color-surface;
+  box-shadow: 0 20px 48px rgba(16, 24, 40, 0.24);
+}
+
+@mixin dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+
+  h2 {
+    margin: 0;
+  }
+}
+
+@mixin dialog-close {
+  border: 0;
+  background: transparent;
+  color: $color-secondary;
+  cursor: pointer;
+  font: inherit;
+  font-size: 1.25rem;
+}
+
+@mixin error-text {
+  color: $color-error;
+}
+
+@mixin button-base {
+  border: 0;
+  border-radius: 6px;
+  padding: 0.6rem 0.9rem;
+  color: $color-surface;
+  cursor: pointer;
+  font: inherit;
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+@mixin button-primary {
+  @include button-base;
+  background: $color-primary;
+  color: black;
+}
+
+@mixin button-secondary {
+  @include button-base;
+  background: $color-secondary;
+}
+
+@mixin button-danger {
+  @include button-base;
+  background: $color-danger;
+}

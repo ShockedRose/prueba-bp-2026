@@ -1,0 +1,151 @@
+<section class="clientes">
+  <div class="clientes__toolbar">
+    <h1 class="clientes__title">Clientes</h1>
+  </div>
+
+  @if (isDialogOpen) {
+    <div class="clientes__dialog-backdrop" role="presentation">
+      <form
+        [formGroup]="form"
+        (ngSubmit)="save()"
+        class="clientes__dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="clientes-dialog-title"
+      >
+        <div class="clientes__dialog-header">
+          <h2 id="clientes-dialog-title">
+            {{ dialogMode === "create" ? "Nuevo cliente" : "Editar cliente" }}
+          </h2>
+          <button
+            type="button"
+            class="clientes__dialog-close"
+            aria-label="Cerrar"
+            (click)="closeDialog()"
+          >
+            x
+          </button>
+        </div>
+        <div class="clientes__form">
+          <label class="clientes__field"
+            >Nombre<input formControlName="nombre" />
+            @if (invalid("nombre")) {
+              <small class="clientes__error">Nombre requerido</small>
+            }
+          </label>
+          <label class="clientes__field"
+            >Genero<select formControlName="genero">
+              <option [ngValue]="''">Seleccione</option>
+              <option value="MASCULINO">Masculino</option>
+              <option value="FEMENINO">Femenino</option>
+            </select>
+            @if (invalid("genero")) {
+              <small class="clientes__error">Genero requerido</small>
+            }
+          </label>
+          <label class="clientes__field"
+            >Edad<input type="number" formControlName="edad" />
+          </label>
+          <label class="clientes__field"
+            >Identificacion<input formControlName="identificacion" />
+            @if (invalid("identificacion")) {
+              <small class="clientes__error">Identificacion requerida</small>
+            }
+          </label>
+          <label class="clientes__field"
+            >Direccion<input formControlName="direccion" />
+            @if (invalid("direccion")) {
+              <small class="clientes__error">Direccion requerida</small>
+            }
+          </label>
+          <label class="clientes__field"
+            >Telefono<input formControlName="telefono" />
+            @if (invalid("telefono")) {
+              <small class="clientes__error">Telefono requerido</small>
+            }
+          </label>
+          <label class="clientes__field"
+            >Contrasena<input type="password" formControlName="contrasena" />
+            @if (invalid("contrasena")) {
+              <small class="clientes__error">Contrasena requerida</small>
+            }
+          </label>
+          <label class="clientes__field"
+            >Estado<select formControlName="estado">
+              <option [ngValue]="true">Activo</option>
+              <option [ngValue]="false">Inactivo</option>
+            </select>
+          </label>
+        </div>
+        <div class="clientes__actions">
+          <button class="clientes__btn" type="submit" [disabled]="form.invalid">
+            Guardar
+          </button>
+          <button
+            type="button"
+            class="clientes__btn clientes__btn--secondary"
+            (click)="closeDialog()"
+          >
+            Cancelar
+          </button>
+        </div>
+      </form>
+    </div>
+  }
+
+  @if (message) {
+    <p class="clientes__alert">{{ message }}</p>
+  }
+  <div class="clientes__toolbar-actions">
+    <input
+      class="clientes__search"
+      aria-label="Buscar clientes"
+      placeholder="Buscar"
+      [(ngModel)]="search"
+    />
+    <button
+      type="button"
+      class="clientes__btn clientes__btn-new"
+      (click)="openCreate()"
+    >
+      Nuevo
+    </button>
+  </div>
+  <table class="clientes__table">
+    <thead>
+      <tr>
+        <th class="clientes__th">Nombre</th>
+        <th class="clientes__th">Identificacion</th>
+        <th class="clientes__th">Direccion</th>
+        <th class="clientes__th">Telefono</th>
+        <th class="clientes__th">Estado</th>
+        <th class="clientes__th" aria-label="Acciones"></th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (c of filtered(); track c.clienteId) {
+        <tr class="clientes__row">
+          <td class="clientes__td">{{ c.nombre }}</td>
+          <td class="clientes__td">{{ c.identificacion }}</td>
+          <td class="clientes__td">{{ c.direccion }}</td>
+          <td class="clientes__td">{{ c.telefono }}</td>
+          <td class="clientes__td">{{ c.estado ? "Activo" : "Inactivo" }}</td>
+          <td class="clientes__row-actions">
+            <button
+              class="clientes__btn clientes__btn--secondary"
+              (click)="edit(c)"
+            >
+              Editar
+            </button>
+            <button
+              class="clientes__btn clientes__btn--danger"
+              (click)="remove(c)"
+            >
+              Eliminar
+            </button>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</section>

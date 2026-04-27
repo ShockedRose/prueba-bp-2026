@@ -1,0 +1,136 @@
+<section class="cuentas">
+  <div class="cuentas__toolbar">
+    <h1 class="cuentas__title">Cuentas</h1>
+  </div>
+
+  @if (isDialogOpen) {
+    <div class="cuentas__dialog-backdrop" role="presentation">
+      <form
+        [formGroup]="form"
+        (ngSubmit)="save()"
+        class="cuentas__dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="cuentas-dialog-title"
+      >
+        <div class="cuentas__dialog-header">
+          <h2 id="cuentas-dialog-title">
+            {{ dialogMode === "create" ? "Nuevo cuenta" : "Editar cuenta" }}
+          </h2>
+          <button
+            type="button"
+            class="cuentas__dialog-close"
+            aria-label="Cerrar"
+            (click)="closeDialog()"
+          >
+            x
+          </button>
+        </div>
+        <div class="cuentas__form">
+          <label class="cuentas__field"
+            >Numero cuenta<input formControlName="numeroCuenta" />
+            @if (invalid("numeroCuenta")) {
+              <small class="cuentas__error">Numero requerido</small>
+            }
+          </label>
+          <label class="cuentas__field"
+            >Tipo<select formControlName="tipoCuenta">
+              <option value="AHORRO">AHORRO</option>
+              <option value="CORRIENTE">Corriente</option>
+            </select>
+          </label>
+          <label class="cuentas__field"
+            >Saldo inicial<input type="number" formControlName="saldoInicial" />
+            @if (invalid("saldoInicial")) {
+              <small class="cuentas__error">Saldo valido requerido</small>
+            }
+          </label>
+          <label class="cuentas__field"
+            >Cliente<select formControlName="clienteId">
+              <option [ngValue]="''">Seleccione</option>
+              @for (c of clientes; track c.clienteId) {
+                <option [ngValue]="c.clienteId">{{ c.nombre }}</option>
+              }
+            </select>
+          </label>
+          <label class="cuentas__field"
+            >Estado<select formControlName="estado">
+              <option [ngValue]="true">Activa</option>
+              <option [ngValue]="false">Inactiva</option>
+            </select>
+          </label>
+        </div>
+        <div class="cuentas__actions">
+          <button class="cuentas__btn" type="submit" [disabled]="form.invalid">
+            Guardar
+          </button>
+          <button
+            type="button"
+            class="cuentas__btn cuentas__btn--secondary"
+            (click)="closeDialog()"
+          >
+            Cancelar
+          </button>
+        </div>
+      </form>
+    </div>
+  }
+
+  @if (message) {
+    <p class="cuentas__alert">{{ message }}</p>
+  }
+  <div class="cuentas__toolbar-actions">
+    <input
+      class="cuentas__search"
+      aria-label="Buscar cuentas"
+      placeholder="Buscar"
+      [(ngModel)]="search"
+    />
+    <button
+      type="button"
+      class="cuentas__btn cuentas__btn-new"
+      (click)="openCreate()"
+    >
+      Nuevo
+    </button>
+  </div>
+  <table class="cuentas__table">
+    <thead>
+      <tr>
+        <th class="cuentas__th">Numero</th>
+        <th class="cuentas__th">Tipo</th>
+        <th class="cuentas__th">Saldo inicial</th>
+        <th class="cuentas__th">Cliente</th>
+        <th class="cuentas__th">Estado</th>
+        <th class="cuentas__th" aria-label="Acciones"></th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (cuenta of filtered(); track cuenta.id ?? cuenta.numeroCuenta) {
+        <tr class="cuentas__row">
+          <td class="cuentas__td">{{ cuenta.numeroCuenta }}</td>
+          <td class="cuentas__td">{{ cuenta.tipoCuenta }}</td>
+          <td class="cuentas__td">{{ cuenta.saldoInicial | currency }}</td>
+          <td class="cuentas__td">{{ cuenta.clienteNombre }}</td>
+          <td class="cuentas__td">
+            {{ cuenta.estado ? "Activa" : "Inactiva" }}
+          </td>
+          <td class="cuentas__row-actions">
+            <button
+              class="cuentas__btn cuentas__btn--secondary"
+              (click)="edit(cuenta)"
+            >
+              Editar
+            </button>
+            <button
+              class="cuentas__btn cuentas__btn--danger"
+              (click)="remove(cuenta)"
+            >
+              Eliminar
+            </button>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</section>

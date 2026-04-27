@@ -1,0 +1,136 @@
+<section class="movimientos">
+  <div class="movimientos__toolbar">
+    <h1 class="movimientos__title">Movimientos</h1>
+  </div>
+
+  @if (isDialogOpen) {
+    <div class="movimientos__dialog-backdrop" role="presentation">
+      <form
+        [formGroup]="form"
+        (ngSubmit)="save()"
+        class="movimientos__dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="movimientos-dialog-title"
+      >
+        <div class="movimientos__dialog-header">
+          <h2 id="movimientos-dialog-title">
+            {{
+              dialogMode === "create" ? "Nuevo movimiento" : "Editar movimiento"
+            }}
+          </h2>
+          <button
+            type="button"
+            class="movimientos__dialog-close"
+            aria-label="Cerrar"
+            (click)="closeDialog()"
+          >
+            x
+          </button>
+        </div>
+        <div class="movimientos__form">
+          <label class="movimientos__field"
+            >Cuenta<select formControlName="cuentaId">
+              <option [ngValue]="0">Seleccione</option>
+              @for (c of cuentas; track c.id ?? c.numeroCuenta) {
+                <option [ngValue]="c.id">
+                  {{ c.numeroCuenta }} - {{ c.clienteNombre }}
+                </option>
+              }
+            </select>
+          </label>
+          <label class="movimientos__field"
+            >Tipo<select formControlName="tipoMovimiento">
+              <option value="CREDITO">Credito</option>
+              <option value="DEBITO">Debito</option>
+            </select>
+          </label>
+          <label class="movimientos__field"
+            >Valor<input type="number" formControlName="valor" />
+            @if (invalid("valor")) {
+              <small class="movimientos__error">
+                Valor mayor a cero requerido
+              </small>
+            }
+          </label>
+        </div>
+        <div class="movimientos__actions">
+          <button
+            class="movimientos__btn"
+            type="submit"
+            [disabled]="form.invalid"
+          >
+            Guardar
+          </button>
+          <button
+            type="button"
+            class="movimientos__btn movimientos__btn--secondary"
+            (click)="closeDialog()"
+          >
+            Cancelar
+          </button>
+        </div>
+      </form>
+    </div>
+  }
+
+  @if (message) {
+    <p class="movimientos__alert">{{ message }}</p>
+  }
+  <div class="movimientos__toolbar-actions">
+    <input
+      class="movimientos__search"
+      aria-label="Buscar movimientos"
+      placeholder="Buscar"
+      [(ngModel)]="search"
+    />
+    <button
+      type="button"
+      class="movimientos__btn movimientos__btn-new"
+      (click)="openCreate()"
+    >
+      Nuevo
+    </button>
+  </div>
+  <table class="movimientos__table">
+    <thead>
+      <tr>
+        <th class="movimientos__th">Fecha</th>
+        <th class="movimientos__th">Cuenta</th>
+        <th class="movimientos__th">Cliente</th>
+        <th class="movimientos__th">Tipo</th>
+        <th class="movimientos__th">Movimiento</th>
+        <th class="movimientos__th">Saldo disponible</th>
+        <th class="movimientos__th" aria-label="Acciones"></th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (movimiento of filtered(); track movimiento.id ?? movimiento.fecha) {
+        <tr class="movimientos__row">
+          <td class="movimientos__td">
+            {{ movimiento.fecha | date: "short" }}
+          </td>
+          <td class="movimientos__td">{{ movimiento.numeroCuenta }}</td>
+          <td class="movimientos__td">{{ movimiento.clienteNombre }}</td>
+          <td class="movimientos__td">{{ movimiento.tipoMovimiento }}</td>
+          <td class="movimientos__td">{{ movimiento.valor | currency }}</td>
+          <td class="movimientos__td">{{ movimiento.saldo | currency }}</td>
+          <td class="movimientos__row-actions">
+            <button
+              class="movimientos__btn movimientos__btn--secondary"
+              (click)="edit(movimiento)"
+            >
+              Editar
+            </button>
+            <button
+              class="movimientos__btn movimientos__btn--danger"
+              (click)="remove(movimiento)"
+            >
+              Eliminar
+            </button>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</section>
